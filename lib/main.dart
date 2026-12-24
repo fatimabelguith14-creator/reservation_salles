@@ -1,6 +1,13 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import 'firebase_options.dart';
+import 'repositories/firebase_auth_repository.dart';
+import 'repositories/firestore_reservation_repository.dart';
+import 'view_models/auth_view_model.dart';
+import 'view_models/reservation_view_model.dart';
+import 'views/auth/auth_gate.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,15 +22,26 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Réservation de salles',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
-      ),
-      home: const Scaffold(
-        body: Center(child: Text('Firebase OK')),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => AuthViewModel(FirebaseAuthRepository()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ReservationViewModel(FirestoreReservationRepository()),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'Réservation de salles',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+          useMaterial3: true,
+          inputDecorationTheme: const InputDecorationTheme(
+            border: OutlineInputBorder(),
+          ),
+        ),
+        home: const AuthGate(),
       ),
     );
   }
