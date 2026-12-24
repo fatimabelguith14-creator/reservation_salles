@@ -1,3 +1,5 @@
+import 'package:intl/date_symbol_data_local.dart';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -15,8 +17,10 @@ import 'views/auth/auth_gate.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
+    
     options: DefaultFirebaseOptions.currentPlatform,
   );
+    await initializeDateFormatting('fr_FR');
   runApp(const MyApp());
 }
 

@@ -12,6 +12,15 @@ class ReservationViewModel extends BaseViewModel {
   Stream<List<Reservation>> watchReservations() =>
       _repository.watchReservations();
 
+  /// Créneaux déjà réservés pour une salle (vide en cas d'erreur).
+  Future<Set<String>> getBookedSlots(String venueId) async {
+    try {
+      return await _repository.getBookedSlots(venueId);
+    } catch (_) {
+      return {};
+    }
+  }
+
   Future<bool> addReservation(Reservation r) =>
       runAction(() => _repository.addReservation(r));
 

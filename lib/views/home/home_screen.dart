@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/auth_view_model.dart';
+import '../reservations/my_reservations_screen.dart';
 import '../venues/venue_list_screen.dart';
 
 /// Écran principal avec barre de navigation en bas.
@@ -17,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _pages = const [
     VenueListScreen(),
-    _PlaceholderPage(title: 'Mes réservations', icon: Icons.event_note),
+    MyReservationsScreen(),
     _ProfilePlaceholder(),
   ];
 
@@ -34,22 +35,6 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(icon: Icon(Icons.person), label: 'Profil'),
         ],
       ),
-    );
-  }
-}
-
-/// Page provisoire (remplacée plus tard par la liste des réservations).
-class _PlaceholderPage extends StatelessWidget {
-  final String title;
-  final IconData icon;
-
-  const _PlaceholderPage({required this.title, required this.icon});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(child: Icon(icon, size: 80, color: Colors.grey)),
     );
   }
 }

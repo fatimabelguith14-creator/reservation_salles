@@ -81,4 +81,12 @@ class Reservation {
       createdAt: createdAt,
     );
   }
+    /// Identifiant unique d'un créneau : "2027-06-14_soir" ou "2027-06-14_aprem".
+  static String slotKey(DateTime date, String slot) {
+    final d = '${date.year}-'
+        '${date.month.toString().padLeft(2, '0')}-'
+        '${date.day.toString().padLeft(2, '0')}';
+    final s = slot == 'Soirée' ? 'soir' : 'aprem';
+    return '${d}_$s';
+  }
 }

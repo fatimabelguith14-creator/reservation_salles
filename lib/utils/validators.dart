@@ -48,4 +48,29 @@ class Validators {
     }
     return null;
   }
+    /// Numéro tunisien : 8 chiffres.
+  static String? phone(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Le téléphone est obligatoire.';
+    }
+    if (!RegExp(r'^[0-9]{8}$').hasMatch(value.trim())) {
+      return 'Numéro invalide (8 chiffres, ex : 22123456).';
+    }
+    return null;
+  }
+
+  /// Nombre d'invités : entier positif, sans dépasser la capacité.
+  static String? guests(String? value, int? maxCapacity) {
+    if (value == null || value.trim().isEmpty) {
+      return "Le nombre d'invités est obligatoire.";
+    }
+    final n = int.tryParse(value.trim());
+    if (n == null || n <= 0) {
+      return 'Entrez un nombre valide.';
+    }
+    if (maxCapacity != null && maxCapacity > 0 && n > maxCapacity) {
+      return 'Maximum $maxCapacity invités pour cette salle.';
+    }
+    return null;
+  }
 }

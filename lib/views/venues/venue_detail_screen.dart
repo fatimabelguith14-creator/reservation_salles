@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/venue.dart';
 import '../../utils/image_utils.dart';
+import '../reservations/reservation_form_screen.dart';
 
 /// Détail d'une salle : carrousel de photos + informations.
 class VenueDetailScreen extends StatefulWidget {
@@ -99,12 +100,12 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
                 Text(venue.description),
                 const SizedBox(height: 24),
                 FilledButton.icon(
-                  onPressed: () {
-                    // Le formulaire de réservation sera ajouté à l'étape suivante
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Réservation : bientôt disponible')),
-                    );
-                  },
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ReservationFormScreen(venue: venue),
+                    ),
+                  ),
                   icon: const Icon(Icons.event_available),
                   label: const Text('Réserver cette salle'),
                   style: FilledButton.styleFrom(
