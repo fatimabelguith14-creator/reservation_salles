@@ -5,8 +5,10 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'repositories/firebase_auth_repository.dart';
 import 'repositories/firestore_reservation_repository.dart';
+import 'repositories/firestore_venue_repository.dart';
 import 'view_models/auth_view_model.dart';
 import 'view_models/reservation_view_model.dart';
+import 'view_models/venue_view_model.dart';
 import 'views/auth/auth_gate.dart';
 
 void main() async {
@@ -30,9 +32,12 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => ReservationViewModel(FirestoreReservationRepository()),
         ),
+        ChangeNotifierProvider(
+          create: (_) => VenueViewModel(FirestoreVenueRepository()),
+        ),
       ],
       child: MaterialApp(
-        title: 'Réservation de salles',
+        title: 'Salles de fête Sousse',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),

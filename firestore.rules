@@ -2,6 +2,12 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Catalogue des salles : lisible par tout utilisateur connecté, non modifiable
+    match /venues/{venueId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
     // Chaque utilisateur n'accède qu'à ses propres réservations
     match /users/{userId}/reservations/{reservationId} {
       allow read, write: if request.auth != null

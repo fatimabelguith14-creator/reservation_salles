@@ -1,9 +1,12 @@
-/// Liste des salles disponibles à la réservation.
-const List<String> kRooms = [
-  'Salle A1',
-  'Salle A2',
-  'Salle B1',
-  'Labo Info 1',
-  'Labo Info 2',
-  'Amphi 1',
+/// Types d'événements proposés.
+const List<String> kEventTypes = [
+  'Mariage',
+  'Fiançailles',
+  'Henné',
+  'Anniversaire',
+  'Circoncision',
+  'Réception / Séminaire',
 ];
+
+/// Créneaux de réservation.
+const List<String> kSlots = ['Après-midi', 'Soirée'];

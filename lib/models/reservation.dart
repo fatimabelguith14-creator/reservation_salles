@@ -1,68 +1,83 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-/// Modèle d'une réservation de salle.
+/// Modèle d'une réservation de salle de fête.
 class Reservation {
-  final String? id; // null tant que la réservation n'est pas enregistrée
-  final String room;
+  final String? id;
+  final String venueId;
+  final String venueName;
   final DateTime date;
-  final String startTime; // format "HH:mm"
-  final String endTime; // format "HH:mm"
-  final String purpose;
+  final String slot; // créneau : "Après-midi" ou "Soirée"
+  final String eventType; // Mariage, Fiançailles, ...
+  final int guests; // nombre d'invités
+  final String phone;
+  final String note;
   final DateTime? createdAt;
 
   Reservation({
     this.id,
-    required this.room,
+    required this.venueId,
+    required this.venueName,
     required this.date,
-    required this.startTime,
-    required this.endTime,
-    required this.purpose,
+    required this.slot,
+    required this.eventType,
+    required this.guests,
+    required this.phone,
+    this.note = '',
     this.createdAt,
   });
 
-  /// Objet Dart -> Map pour Firestore
   Map<String, dynamic> toMap() {
     return {
-      'room': room,
+      'venueId': venueId,
+      'venueName': venueName,
       'date': Timestamp.fromDate(date),
-      'startTime': startTime,
-      'endTime': endTime,
-      'purpose': purpose,
+      'slot': slot,
+      'eventType': eventType,
+      'guests': guests,
+      'phone': phone,
+      'note': note,
       'createdAt': createdAt != null
           ? Timestamp.fromDate(createdAt!)
           : FieldValue.serverTimestamp(),
     };
   }
 
-  /// Document Firestore -> objet Dart
   factory Reservation.fromMap(String id, Map<String, dynamic> map) {
     return Reservation(
       id: id,
-      room: map['room'] ?? '',
+      venueId: map['venueId'] ?? '',
+      venueName: map['venueName'] ?? '',
       date: (map['date'] as Timestamp).toDate(),
-      startTime: map['startTime'] ?? '',
-      endTime: map['endTime'] ?? '',
-      purpose: map['purpose'] ?? '',
+      slot: map['slot'] ?? '',
+      eventType: map['eventType'] ?? '',
+      guests: (map['guests'] ?? 0).toInt(),
+      phone: map['phone'] ?? '',
+      note: map['note'] ?? '',
       createdAt: (map['createdAt'] as Timestamp?)?.toDate(),
     );
   }
 
-  /// Copie avec certains champs modifiés (utile pour la modification)
   Reservation copyWith({
     String? id,
-    String? room,
+    String? venueId,
+    String? venueName,
     DateTime? date,
-    String? startTime,
-    String? endTime,
-    String? purpose,
+    String? slot,
+    String? eventType,
+    int? guests,
+    String? phone,
+    String? note,
   }) {
     return Reservation(
       id: id ?? this.id,
-      room: room ?? this.room,
+      venueId: venueId ?? this.venueId,
+      venueName: venueName ?? this.venueName,
       date: date ?? this.date,
-      startTime: startTime ?? this.startTime,
-      endTime: endTime ?? this.endTime,
-      purpose: purpose ?? this.purpose,
+      slot: slot ?? this.slot,
+      eventType: eventType ?? this.eventType,
+      guests: guests ?? this.guests,
+      phone: phone ?? this.phone,
+      note: note ?? this.note,
       createdAt: createdAt,
     );
   }
