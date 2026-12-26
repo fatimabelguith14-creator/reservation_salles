@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../view_models/auth_view_model.dart';
+import '../profile/profile_screen.dart';
 import '../reservations/my_reservations_screen.dart';
 import '../venues/venue_list_screen.dart';
 
@@ -19,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Widget> _pages = const [
     VenueListScreen(),
     MyReservationsScreen(),
-    _ProfilePlaceholder(),
+    ProfileScreen(),
   ];
 
   @override
@@ -34,36 +33,6 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(icon: Icon(Icons.event_note), label: 'Réservations'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Profil'),
         ],
-      ),
-    );
-  }
-}
-
-/// Profil provisoire (remplacé plus tard par l'écran Profil + Cloudinary).
-class _ProfilePlaceholder extends StatelessWidget {
-  const _ProfilePlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    final authVm = context.read<AuthViewModel>();
-    final user = authVm.currentUser;
-
-    return Scaffold(
-      appBar: AppBar(title: const Text('Profil')),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(user?.displayName ?? '', style: const TextStyle(fontSize: 20)),
-            Text(user?.email ?? ''),
-            const SizedBox(height: 24),
-            OutlinedButton.icon(
-              onPressed: () => authVm.signOut(),
-              icon: const Icon(Icons.logout),
-              label: const Text('Se déconnecter'),
-            ),
-          ],
-        ),
       ),
     );
   }

@@ -43,6 +43,7 @@ dependencies:
   http: ^1.7.0
   connectivity_plus: ^7.3.2
   intl: ^0.20.3
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:
